@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rezidence Sluneční stráň</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><b><a href="#uvod" onclick="window.scrollTo(0,0)" style="color:inherit;text-decoration:none;cursor:pointer">Sluneční stráň</a></b><div class="tabs" id="tabs"></div><button class="chip" id="th" aria-label="Světlý/tmavý režim">◐</button></nav>
+
+<main>
+<section class="view" id="uvod">
+ <div class="hero"><svg id="heroSvg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 450"></svg>
+ <div><p style="margin:0 0 8px;letter-spacing:.2em;font-size:.8rem">PRÉMIOVÉ BYDLENÍ · PRAHA-ZÁPAD</p><h1>Rezidence<br>Sluneční stráň</h1><p style="max-width:520px">Severský minimalismus, beton, dub a sklo. Rodinný dům 5+kk s pozemkem 820 m², otevřený světlu a zeleni.</p><button class="btn" data-go="prohlidka">Virtuální prohlídka</button> <button class="btn ghost" style="color:#fff;border-color:#fff" id="hc">Spočítat splátku</button></div></div>
+ <div class="stats"><div class="stat"><b data-n="4">0</b>ložnice</div><div class="stat"><b data-n="94">0</b>% úspora vs. běžná výstavba</div><div class="stat"><b data-n="2">0</b>min pěšky do lesoparku</div><div class="stat"><b data-n="2026">0</b>kolaudace</div></div>
+ <h2>Proměna místa</h2><p>Táhněte za kruhové táhlo a objevte, jak se z louky stane domov.</p>
+ <div class="frame" id="ba"><svg id="before" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"></svg><svg id="after" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"></svg><span class="tag" style="left:12px">Před stavbou</span><span class="tag" style="right:12px">Po dokončení</span><div id="grip"><i>◀ ▶</i></div></div>
+ <div class="row"><button class="chip" data-p="100">100 % Před</button><button class="chip" data-p="50">50 / 50</button><button class="chip" data-p="0">100 % Po</button></div>
+</section>
+
+<section class="view" id="prohlidka">
+ <h2>Virtuální prohlídka</h2>
+ <div class="row"><button class="chip on" id="m1">2D půdorys</button><button class="chip" id="m2">Procházení místností</button><button class="tog" id="dn">☀ Den</button></div>
+ <div id="plan"><svg viewBox="0 0 400 260" id="planSvg" style="width:100%;max-width:760px;display:block;margin:auto"></svg><p id="planInfo" style="text-align:center;min-height:1.5em"></p></div>
+ <div id="walk" style="display:none"><div class="scene" id="scn"></div><p id="rmName" style="margin:10px 0 0"></p></div>
+</section>
+
+<section class="view" id="galerie">
+ <h2>Galerie</h2><p>Fotografie domu, zahrady a interiérů. Kliknutím otevřete velký náhled, listovat lze šipkami.</p>
+ <div class="row"><button class="chip on" data-gf="">Vše</button><button class="chip" data-gf="ext">Exteriér</button><button class="chip" data-gf="int">Interiér</button></div>
+ <div class="grid" id="gal"></div>
+</section>
+
+<section class="view" id="technologie">
+ <h2>Rentgen stavby</h2>
+ <div class="two"><svg viewBox="0 0 300 220" id="xray" style="width:100%"></svg><div id="lays"></div></div>
+ <h2 style="margin-top:40px">Lokalita</h2>
+ <label>Dojezd do <b id="tmv">15 min</b></label><input type="range" id="tm" min="2" max="15" value="15">
+ <div id="loc" style="border-radius:16px;overflow:hidden;margin-top:10px"></div><svg viewBox="0 0 400 260" id="map" style="width:100%;background:var(--sand);border-radius:16px;margin-top:10px"></svg>
+ <p id="mapInfo" style="min-height:1.5em"></p>
+</section>
+
+<section class="view" id="kontakt">
+ <h2>Kontakt &amp; rezervace</h2>
+ <div class="two"><div>
+  <label>Jméno</label><input type="text" id="cn"><label>E-mail</label><input type="email" id="ce"><label>Telefon</label><input type="tel" id="ct">
+  <label>Termín prohlídky</label><div class="row" id="slots"></div><label>Zpráva</label><textarea id="cm" rows="4"></textarea>
+  <div class="row"><button class="btn" id="send">Sjednat prohlídku</button><button class="btn ghost" id="hc2">Spočítat hypotéku</button><button class="btn ghost" id="cat">Stáhnout brožuru</button></div><div id="res"></div></div>
+ <div style="background:var(--sand);border-radius:16px;padding:24px"><h3>Prodejní galerie</h3><p>Sluneční stráň 1, Praha-západ<br>Po–Pá 9–18, So 10–14<br>+420 800 123 456<br>prodej@slunecnistran.example</p><p style="font-size:.85rem;opacity:.7">Fiktivní projekt pro demonstrační účely.</p></div></div>
+</section>
+</main>
+
+<div id="lb" style="display:none;position:fixed;inset:0;z-index:60;background:#000d;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px"><img id="lbi" alt="" style="max-width:100%;max-height:75vh;border-radius:10px"><div style="color:#fff" id="lbt"></div><div class="row"><button class="chip" id="lp">◀</button><button class="chip" id="ln">▶</button><button class="chip" id="lx">✕</button></div></div><div class="drawer" id="dw"><div id="dwb"></div></div>
+
+<script src="script.js"></script></body></html>
